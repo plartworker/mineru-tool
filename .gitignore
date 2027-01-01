@@ -1,0 +1,11 @@
+worker.js.bak-*
+*.bak
+__pycache__/
+*.pyc
+.env
+*.env
+*secret*
+*token*
+credentials*
+*.pem
+*.key

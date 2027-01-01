@@ -77,8 +77,8 @@ class H(BaseHTTPRequestHandler):
         tier = self.headers.get("X-Tier", "basic")
         if tier not in ("flash", "basic"): tier = "basic"
         length = int(self.headers.get("Content-Length", 0))
-        if length <= 0 or length > 20 * 1024 * 1024:
-            return self.send_json(413, {"error": "file too large, max 20MB"})
+        if length <= 0 or length > 100 * 1024 * 1024:
+            return self.send_json(413, {"error": "file too large, max 100MB"})
         data = self.rfile.read(length)
         if not data.startswith(b"%PDF"):
             return self.send_json(400, {"error": "not a pdf"})
