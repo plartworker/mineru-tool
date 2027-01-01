@@ -84,7 +84,7 @@ pre{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </div>
 <div class="card"><h3>付费版（USDT）</h3>
 <p class="sub">免费：20MB，精准 3 次/天、快速 10 次/天。付费：100MB，不限次、优先解析。</p>
-<p class="payrow"><button class="paybtn pay-month" onclick="buy('month')">月付 3 USDT</button><button class="paybtn pay-year" onclick="buy('year')">年付 15 USDT</button></p>
+<p class="payrow"><button class="paybtn pay-month" onclick="buy('month')">月付 1 USDT</button><button class="paybtn pay-year" onclick="buy('year')">年付 5 USDT</button></p>
 <p class="payrow"><input id="code" placeholder="输入激活码">
 <button class="paybtn pay-act" onclick="saveCode()">激活</button> <span id="codeStat"></span></p></div>
 
@@ -139,7 +139,7 @@ document.getElementById('dl').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([mdText],{type:'text/markdown'}));
  a.download=(f?f.name.replace(/\\.(pdf|docx|xlsx|pptx)$/i,''):'result')+'.md';a.click()};
 async function buy(plan){const m=document.getElementById('payModal');m.style.display='flex';
- document.getElementById('payTitle').textContent=plan==='year'?'年付 15 USDT':'月付 3 USDT';
+ document.getElementById('payTitle').textContent=plan==='year'?'年付 5 USDT':'月付 1 USDT';
  document.getElementById('payInfo').textContent='正在创建订单…';
  document.getElementById('payStat').textContent='';
  const r=await fetch('/api/buy?plan='+plan,{method:'POST'});const j=await r.json();
@@ -166,7 +166,7 @@ function saveCode(){const c=document.getElementById('code').value.trim();
 
 // ---- 付费版 USDT (BEpusdt) ----
 const PAY = "https://pay.pbizk.com";
-const PLANS = { month: { amount: 21, days: 30 }, year: { amount: 105, days: 365 } };
+const PLANS = { month: { amount: 7, days: 30 }, year: { amount: 35, days: 365 } };
 function md5(input) {
   function rl(n, c) { return (n << c) | (n >>> (32 - c)); }
   function add(x, y) { const l = (x & 0xffff) + (y & 0xffff); const m = (x >> 16) + (y >> 16) + (l >> 16); return (m << 16) | (l & 0xffff); }
